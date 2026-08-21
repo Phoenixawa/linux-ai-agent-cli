@@ -1,0 +1,21 @@
+# 配置与密钥
+config.ini
+
+# 会话历史
+history/
+chat_history.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 临时文件
+*_test*.py
+*.tmp
+
+# 测试/演示残留
+demo.py
+dup.txt
+big_test.txt
+analysis.md

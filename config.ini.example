@@ -1,0 +1,23 @@
+; AI Agent 配置文件（示例）
+; 复制为 config.ini 并填入你的真实配置
+; 需与 ai.py / bing.py 同目录
+
+[api]
+api_key = YOUR_API_KEY
+base_url = https://api.example.com/v1
+model = your/model-name
+
+[paths]
+; 历史记录目录；留空则使用 ai.py 所在目录下的 history/
+history_dir =
+
+[runtime]
+max_retries = 5
+retry_base_delay = 2
+max_tool_rounds = 15
+cmd_timeout = 120
+search_timeout = 40
+
+[files]
+max_read_bytes = 204800
+max_read_lines = 1000
