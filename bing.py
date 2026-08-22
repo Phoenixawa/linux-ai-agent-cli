@@ -58,7 +58,6 @@ def quote(s: str) -> str:
 def parse_results(html_text: str, limit: int = 10):
     """解析 Bing 搜索结果 HTML，提取 (标题, url, 简介) 列表。"""
     results = []
-    # 用正则按 b_algo 区块切分，再逐条提取
     blocks = re.findall(r'<li class="b_algo".*?</li>', html_text, re.DOTALL)
     if not blocks:
         return results

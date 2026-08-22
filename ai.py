@@ -14,9 +14,7 @@ import sys
 import time
 from configparser import ConfigParser
 
-# ============================================================
-# 配置加载（config.ini，与 ai.py 同目录）
-# ============================================================
+# ---------- 配置 ----------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(BASE_DIR, "config.ini")
 
@@ -62,7 +60,7 @@ SEARCH_TIMEOUT = _cfg_int("runtime", "search_timeout", default=40)
 MAX_READ_BYTES = _cfg_int("files", "max_read_bytes", default=200 * 1024)
 MAX_READ_LINES = _cfg_int("files", "max_read_lines", default=1000)
 
-# ---------- 系统提示词（仅请求时拼接，不写入历史） ----------
+# ---------- 系统提示词 ----------
 SYSTEM_PROMPT = """你是一个资深的编程助手，帮助用户进行编程。
 
 如果你需要执行外部操作，请在你回复的最后（可多个），每个工具调用单独占一行输出 JSON 块，格式如下：
@@ -89,9 +87,7 @@ os.makedirs(HISTORY_DIR, exist_ok=True)
 from openai import OpenAI  # noqa: E402
 client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 
-# ============================================================
-# 历史记录
-# ============================================================
+# ---------- 历史记录 ----------
 def load_history():
     if os.path.exists(HISTORY_FILE):
         try:
@@ -140,9 +136,7 @@ def strip_reasoning(messages):
     return [{"role": m["role"], "content": m["content"]} for m in messages]
 
 
-# ============================================================
-# 用户确认
-# ============================================================
+# ---------- 用户确认 ----------
 def confirm(action_desc, auto_allow):
     """y/yes 放行，n/no 拒绝，allyes 放行本次运行剩余所有。非交互默认拒绝。"""
     if auto_allow:
@@ -165,9 +159,7 @@ def confirm(action_desc, auto_allow):
         print("请输入 y / n / allyes")
 
 
-# ============================================================
-# 工具执行
-# ============================================================
+# ---------- 工具 ----------
 def extract_json_blocks(text):
     """提取文本中所有 JSON 工具调用块（平衡花括号扫描，支持嵌套）。"""
     blocks = []
@@ -395,9 +387,7 @@ def execute_file_tool(tool, args, auto_allow):
     return True, auto_allow, f"[未知工具] {tool}"
 
 
-# ============================================================
-# Agent 核心
-# ============================================================
+# ---------- Agent 核心 ----------
 def call_model_once(messages):
     """一次流式请求。返回 (正文, 思考内容)。
 
@@ -525,9 +515,7 @@ def chat(data, user_input):
         print(f"\n错误: {e}")
 
 
-# ============================================================
-# 会话管理
-# ============================================================
+# ---------- 会话管理 ----------
 def list_sessions(data):
     sessions = data["sessions"]
     if not sessions:
@@ -606,9 +594,7 @@ def copy_session(data, old_name, new_name):
     print(f"Session '{old_name}' copied to '{new_name}'.")
 
 
-# ============================================================
-# 历史查看与删除
-# ============================================================
+# ---------- 历史查看与删除 ----------
 def get_rounds(msgs):
     """将消息列表按轮分组（user+assistant 为一轮）。"""
     rounds, i = [], 0
@@ -686,9 +672,7 @@ def delete_round(data, round_num):
     print(f"已删除第{round_num}轮对话，剩余 {len(get_rounds(msgs))} 轮")
 
 
-# ============================================================
-# 命令行入口
-# ============================================================
+# ---------- 命令行入口 ----------
 HELP_TEXT = """用法: ai.py [命令] [参数]
 命令:
   -l                    列出所有会话

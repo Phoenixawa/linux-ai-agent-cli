@@ -16,12 +16,7 @@
 ## 依赖
 
 - Python 3.10+
-- `openai` Python 库
-- `curl`（用于 Bing 搜索）
-
-```bash
-pip install openai
-```
+- `openai` Python 库（`pip install openai`）
 
 ## 快速开始
 
